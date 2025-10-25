@@ -1,6 +1,18 @@
 """
 Web views for the news application.
-Handles user authentication, article management, and editor approval workflow.
+
+This module handles all web-based views including:
+- User authentication (login, registration, role-based redirects)
+- Article management (CRUD operations for journalists)
+- Editor approval workflow (review and approve articles)
+- Reader subscriptions and personalized feeds
+- Publisher management
+
+Functions are organized by user role:
+- Public views: Accessible to all users
+- Reader views: Subscription management and personalized feed
+- Journalist views: Article and newsletter creation/editing
+- Editor views: Article approval and content moderation
 """
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required, user_passes_test
