@@ -1,3 +1,9 @@
+"""
+Models for the news publishing application.
+
+This module contains all database models including Publisher, CustomUser,
+Article, and Newsletter with approval workflows and subscription systems.
+"""
 from django.contrib.auth.models import AbstractUser, Group, Permission
 from django.db import models
 from django.conf import settings
@@ -5,7 +11,20 @@ from django.utils import timezone
 
 
 class Publisher(models.Model):
-    """Publisher can have multiple editors and journalists"""
+    """
+    Represents a news publisher organization.
+    
+    A publisher can have multiple editors and journalists associated with it.
+    Readers can subscribe to publishers to receive their content.
+    
+    Attributes:
+        name (str): Unique name of the publisher
+        description (str): Description of the publisher
+        address (str): Physical address (optional)
+        website (str): Publisher website URL (optional)
+        created_at (datetime): Timestamp when publisher was created
+        updated_at (datetime): Timestamp of last update
+    """
     name = models.CharField(max_length=255, unique=True)
     description = models.TextField(blank=True)
     address = models.TextField(blank=True, null=True)
