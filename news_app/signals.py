@@ -1,6 +1,18 @@
 """
 Signal handlers for the news application.
-Handles article approval notifications via email and Twitter/X.
+
+This module implements Django signal handlers that trigger automated
+actions when articles are approved by editors.
+
+Key Features:
+- Email notifications to subscribers when articles are approved
+- Twitter/X posting of newly approved articles
+- Subscription-based recipient filtering
+- Graceful error handling for external services
+
+Signal Handlers:
+- article_approved_handler: Triggered on Article.save() when approved
+- newsletter_approved_handler: Triggered on Newsletter.save() when approved
 """
 from django.db.models.signals import post_save
 from django.dispatch import receiver
